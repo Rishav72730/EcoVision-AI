@@ -1,0 +1,9 @@
+streamlit
+ultralytics
+opencv-python
+pandas
+numpy
+torch
+torchvision
+google-genai
+python-dotenv
