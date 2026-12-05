@@ -17,13 +17,28 @@ def detect_condition(cropped_image, material):
 
     YOLO detected material: {material}
 
-    Identify the actual object and its visible condition.
+    Identify the actual object, its material, and its visible condition.
 
-    Select condition from:
-    - Clean and Intact
-    - Damaged or Broken
-    - Dirty or Contaminated
+    Verify the material independently using the image.
+    Do not blindly trust the YOLO predicted material.
+
+    Select material from:
+    - BIODEGRADABLE
+    - CARDBOARD
+    - GLASS
+    - METAL
+    - PAPER
+    - PLASTIC
     - Unknown
+
+    If the object is food waste, fruit, vegetable,
+    or vegetable peel, classify it as BIODEGRADABLE.
+
+    For biodegradable food waste, suggest composting
+    where appropriate and return an empty reuse_ideas list.
+
+    If the material cannot be identified confidently,
+    return Unknown.
 
     Provide a practical recommendation and 2-3
     object-specific reuse ideas if suitable for reuse.
@@ -44,6 +59,7 @@ def detect_condition(cropped_image, material):
 
     {{
         "object_name": "",
+        "material": "",
         "condition": "",
         "recommendation": "",
         "reuse_ideas": []
@@ -83,6 +99,7 @@ def detect_condition(cropped_image, material):
 
         return {
             "object_name": "Unknown",
+            "material": "Unknown",
             "condition": "Unknown",
             "recommendation": "Unable to analyze this object.",
             "reuse_ideas": []

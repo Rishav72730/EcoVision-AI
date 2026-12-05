@@ -167,26 +167,15 @@ if uploaded_file is not None:
 
                 material = obj["class_name"]
 
-                if material == "BIODEGRADABLE":
-
-                    analysis = {
-                        "object_name": "Organic Waste",
-                        "condition": "Not Required"
-                    }
-
-                else:
-
-                    analysis = detect_condition(
-                        obj["cropped_image"],
-                        material
-                    )
-
+                analysis = detect_condition(
+                    obj["cropped_image"],
+                    material
+                )
 
                 result = get_recommendation(
                     material,
                     analysis
                 )
-
 
                 results.append({
 
@@ -196,7 +185,7 @@ if uploaded_file is not None:
                         "object_name", "Unknown"
                     ),
 
-                    "Object Type": material,
+                    "Object Type": result["material"],
 
                     "Condition": analysis.get(
                         "condition", "Unknown"
@@ -211,7 +200,6 @@ if uploaded_file is not None:
                     "Cropped Image": obj["cropped_image"]
 
                 })
-
 
                 progress.progress(
                     (index + 1) / len(detections)
@@ -241,7 +229,7 @@ if uploaded_file is not None:
 
         st.markdown("""
         <h3 style="text-align:center;">
-            Detected Waste Objects
+            YOLO Detection Results
         </h3>
         """, unsafe_allow_html=True)
 
@@ -256,6 +244,12 @@ if uploaded_file is not None:
                     cv2.COLOR_BGR2RGB
                 ),
                 use_container_width=True
+            )
+
+            st.caption(
+                "Bounding boxes show the original YOLO predictions. "
+                "The individual analysis below shows the material "
+                "verified by Gemini AI."
             )
 
 
@@ -412,7 +406,8 @@ if uploaded_file is not None:
 
 
         st.caption(
-            "Recommendations are based on visible object conditions. "
+            "Material verification and recommendations are AI-generated "
+            "and may contain errors. "
             "Reusable means potentially reusable, not guaranteed safe."
         )
 
@@ -432,3 +427,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+
+# cd "E:\Projects\EcoVision AI"
+# .\venv\Scripts\python.exe -m streamlit run app.py
